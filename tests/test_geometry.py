@@ -13,6 +13,16 @@ from calc.geometry import (
     sphere_surface,
     cylinder_volume,
     cylinder_surface,
+    square_area,
+    square_perimeter,
+    ellipse_area,
+    trapezoid_area,
+    cube_volume,
+    cube_surface,
+    cone_volume,
+    cone_surface,
+    cuboid_volume,
+    cuboid_surface,
 )
 
 
@@ -213,3 +223,198 @@ def test_cylinder_surface_zero_height_is_two_discs():
 def test_cylinder_surface_negative_raises(radius, height):
     with pytest.raises(ValueError):
         cylinder_surface(radius, height)
+
+
+def test_square_area_integer():
+    assert square_area(4) == 16
+
+
+def test_square_area_float():
+    assert square_area(1.5) == pytest.approx(2.25)
+
+
+def test_square_area_zero():
+    assert square_area(0) == 0
+
+
+def test_square_area_negative_raises():
+    with pytest.raises(ValueError):
+        square_area(-1)
+
+
+def test_square_perimeter_integer():
+    assert square_perimeter(4) == 16
+
+
+def test_square_perimeter_float():
+    assert square_perimeter(2.5) == pytest.approx(10.0)
+
+
+def test_square_perimeter_zero():
+    assert square_perimeter(0) == 0
+
+
+def test_square_perimeter_negative_raises():
+    with pytest.raises(ValueError):
+        square_perimeter(-2)
+
+
+def test_ellipse_area_basic():
+    assert ellipse_area(3, 2) == pytest.approx(6 * math.pi)
+
+
+def test_ellipse_area_equal_axes_is_circle():
+    assert ellipse_area(2, 2) == pytest.approx(circle_area(2))
+
+
+def test_ellipse_area_zero_axis():
+    assert ellipse_area(5, 0) == 0
+
+
+@pytest.mark.parametrize("a, b", [(-3, 2), (3, -2)])
+def test_ellipse_area_negative_raises(a, b):
+    with pytest.raises(ValueError):
+        ellipse_area(a, b)
+
+
+def test_trapezoid_area_basic():
+    assert trapezoid_area(3, 5, 4) == pytest.approx(16)
+
+
+def test_trapezoid_area_equal_bases_is_rectangle():
+    assert trapezoid_area(4, 4, 3) == pytest.approx(rectangle_area(4, 3))
+
+
+def test_trapezoid_area_zero_base_is_triangle():
+    # Base 6, height 4: a triangle of area 12.
+    assert trapezoid_area(6, 0, 4) == pytest.approx(12)
+
+
+def test_trapezoid_area_zero_height():
+    assert trapezoid_area(3, 5, 0) == 0
+
+
+@pytest.mark.parametrize("b1, b2, h", [(-3, 5, 4), (3, -5, 4), (3, 5, -4)])
+def test_trapezoid_area_negative_raises(b1, b2, h):
+    with pytest.raises(ValueError):
+        trapezoid_area(b1, b2, h)
+
+
+def test_cube_volume_integer():
+    assert cube_volume(3) == 27
+
+
+def test_cube_volume_float():
+    assert cube_volume(0.5) == pytest.approx(0.125)
+
+
+def test_cube_volume_zero():
+    assert cube_volume(0) == 0
+
+
+def test_cube_volume_negative_raises():
+    with pytest.raises(ValueError):
+        cube_volume(-1)
+
+
+def test_cube_surface_unit():
+    assert cube_surface(1) == 6
+
+
+def test_cube_surface_integer():
+    assert cube_surface(3) == 54
+
+
+def test_cube_surface_float():
+    assert cube_surface(0.5) == pytest.approx(1.5)
+
+
+def test_cube_surface_negative_raises():
+    with pytest.raises(ValueError):
+        cube_surface(-3)
+
+
+def test_cone_volume_basic():
+    assert cone_volume(3, 4) == pytest.approx(12 * math.pi)
+
+
+def test_cone_volume_is_third_of_cylinder():
+    assert cone_volume(2, 5) == pytest.approx(cylinder_volume(2, 5) / 3)
+
+
+def test_cone_volume_zero_height():
+    assert cone_volume(3, 0) == 0
+
+
+@pytest.mark.parametrize("radius, height", [(-1, 2), (2, -1)])
+def test_cone_volume_negative_raises(radius, height):
+    with pytest.raises(ValueError):
+        cone_volume(radius, height)
+
+
+def test_cone_surface_3_4_5():
+    # Slant height 5: pi * 3 * (3 + 5).
+    assert cone_surface(3, 4) == pytest.approx(24 * math.pi)
+
+
+def test_cone_surface_unit():
+    assert cone_surface(1, 1) == pytest.approx(math.pi * (1 + math.sqrt(2)))
+
+
+def test_cone_surface_zero_height_is_two_discs():
+    assert cone_surface(2, 0) == pytest.approx(2 * circle_area(2))
+
+
+def test_cone_surface_zero_radius():
+    assert cone_surface(0, 5) == 0
+
+
+@pytest.mark.parametrize("radius, height", [(-1, 2), (2, -1)])
+def test_cone_surface_negative_raises(radius, height):
+    with pytest.raises(ValueError):
+        cone_surface(radius, height)
+
+
+def test_cuboid_volume_integers():
+    assert cuboid_volume(2, 3, 4) == 24
+
+
+def test_cuboid_volume_equal_sides_is_cube():
+    assert cuboid_volume(3, 3, 3) == cube_volume(3)
+
+
+def test_cuboid_volume_floats():
+    assert cuboid_volume(1.5, 2, 0.5) == pytest.approx(1.5)
+
+
+def test_cuboid_volume_zero_dimension():
+    assert cuboid_volume(2, 0, 4) == 0
+
+
+@pytest.mark.parametrize("l, w, h", [(-2, 3, 4), (2, -3, 4), (2, 3, -4)])
+def test_cuboid_volume_negative_raises(l, w, h):
+    with pytest.raises(ValueError):
+        cuboid_volume(l, w, h)
+
+
+def test_cuboid_surface_integers():
+    assert cuboid_surface(2, 3, 4) == 52
+
+
+def test_cuboid_surface_equal_sides_is_cube():
+    assert cuboid_surface(3, 3, 3) == cube_surface(3)
+
+
+def test_cuboid_surface_floats():
+    assert cuboid_surface(1, 0.5, 2) == pytest.approx(7)
+
+
+def test_cuboid_surface_flat_box():
+    # Zero height: just the top and bottom rectangles.
+    assert cuboid_surface(2, 3, 0) == 12
+
+
+@pytest.mark.parametrize("l, w, h", [(-2, 3, 4), (2, -3, 4), (2, 3, -4)])
+def test_cuboid_surface_negative_raises(l, w, h):
+    with pytest.raises(ValueError):
+        cuboid_surface(l, w, h)

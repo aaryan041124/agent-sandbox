@@ -117,3 +117,99 @@ def cylinder_surface(radius: float, height: float) -> float:
     """
     _check_non_negative(radius=radius, height=height)
     return 2 * math.pi * radius * (radius + height)
+
+
+def square_area(side: float) -> float:
+    """Return the area of a square: side**2.
+
+    Raises ValueError if ``side`` is negative.
+    """
+    _check_non_negative(side=side)
+    return side**2
+
+
+def square_perimeter(side: float) -> float:
+    """Return the perimeter of a square: 4 * side.
+
+    Raises ValueError if ``side`` is negative.
+    """
+    _check_non_negative(side=side)
+    return 4 * side
+
+
+def ellipse_area(semi_major: float, semi_minor: float) -> float:
+    """Return the area of an ellipse: pi * a * b, where a and b are the semi-axes.
+
+    Raises ValueError if either semi-axis is negative.
+    """
+    _check_non_negative(semi_major=semi_major, semi_minor=semi_minor)
+    return math.pi * semi_major * semi_minor
+
+
+def trapezoid_area(base1: float, base2: float, height: float) -> float:
+    """Return the area of a trapezoid: (base1 + base2) / 2 * height.
+
+    ``base1`` and ``base2`` are the two parallel sides; ``height`` is the
+    perpendicular distance between them.
+
+    Raises ValueError if any argument is negative.
+    """
+    _check_non_negative(base1=base1, base2=base2, height=height)
+    return (base1 + base2) / 2 * height
+
+
+def cube_volume(side: float) -> float:
+    """Return the volume of a cube: side**3.
+
+    Raises ValueError if ``side`` is negative.
+    """
+    _check_non_negative(side=side)
+    return side**3
+
+
+def cube_surface(side: float) -> float:
+    """Return the surface area of a cube: 6 * side**2.
+
+    Raises ValueError if ``side`` is negative.
+    """
+    _check_non_negative(side=side)
+    return 6 * side**2
+
+
+def cone_volume(radius: float, height: float) -> float:
+    """Return the volume of a right circular cone: pi * r**2 * h / 3.
+
+    Raises ValueError if ``radius`` or ``height`` is negative.
+    """
+    _check_non_negative(radius=radius, height=height)
+    return math.pi * radius**2 * height / 3
+
+
+def cone_surface(radius: float, height: float) -> float:
+    """Return the total surface area of a right circular cone, including the base.
+
+    With slant height l = sqrt(r**2 + h**2), the area is pi * r * (r + l).
+
+    Raises ValueError if ``radius`` or ``height`` is negative.
+    """
+    _check_non_negative(radius=radius, height=height)
+    slant = math.hypot(radius, height)
+    return math.pi * radius * (radius + slant)
+
+
+def cuboid_volume(length: float, width: float, height: float) -> float:
+    """Return the volume of a cuboid (rectangular box): length * width * height.
+
+    Raises ValueError if any dimension is negative.
+    """
+    _check_non_negative(length=length, width=width, height=height)
+    return length * width * height
+
+
+def cuboid_surface(length: float, width: float, height: float) -> float:
+    """Return the surface area of a cuboid: 2 * (l*w + l*h + w*h).
+
+    Raises ValueError if any dimension is negative.
+    """
+    _check_non_negative(length=length, width=width, height=height)
+    return 2 * (length * width + length * height + width * height)

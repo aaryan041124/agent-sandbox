@@ -43,10 +43,16 @@ divide(7, 2)  # 3.5
 | Shape | Functions |
 | --- | --- |
 | Circle | `circle_area(radius)`, `circle_circumference(radius)` |
+| Square | `square_area(side)`, `square_perimeter(side)` |
 | Rectangle | `rectangle_area(width, height)`, `rectangle_perimeter(width, height)` |
 | Triangle | `triangle_area(a, b, c)` (Heron's formula), `triangle_perimeter(a, b, c)` |
+| Trapezoid | `trapezoid_area(base1, base2, height)` |
+| Ellipse | `ellipse_area(semi_major, semi_minor)` |
+| Cube | `cube_volume(side)`, `cube_surface(side)` |
+| Cuboid (box) | `cuboid_volume(length, width, height)`, `cuboid_surface(length, width, height)` |
 | Sphere | `sphere_volume(radius)`, `sphere_surface(radius)` |
 | Cylinder | `cylinder_volume(radius, height)`, `cylinder_surface(radius, height)` (total, including both ends) |
+| Cone | `cone_volume(radius, height)`, `cone_surface(radius, height)` (total, including the base) |
 
 ```python
 from calc.geometry import circle_area, triangle_area
