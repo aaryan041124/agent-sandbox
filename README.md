@@ -2,11 +2,43 @@
 
 Throwaway practice repo for Autonomous Agent. Safe to break.
 
-A tiny Python calculator library.
+A tiny Python library with basic arithmetic and geometry formulas. Python 3,
+no dependencies besides pytest for the tests.
+
+## Layout
+
+```
+calc/
+  __init__.py   # exports the arithmetic functions
+  core.py       # add, subtract, multiply, divide
+  geometry.py   # area, perimeter, volume and surface formulas
+tests/
+  test_core.py
+  test_geometry.py
+```
+
+## Arithmetic
+
+`calc/core.py` has four functions, importable straight from `calc`:
+
+| Function | Returns |
+| --- | --- |
+| `add(a, b)` | `a + b` |
+| `subtract(a, b)` | `a - b` |
+| `multiply(a, b)` | `a * b` |
+| `divide(a, b)` | `a / b` (raises `ZeroDivisionError` when `b` is 0) |
+
+```python
+from calc import add, divide
+
+add(2, 3)     # 5
+divide(7, 2)  # 3.5
+```
 
 ## Geometry
 
-`calc/geometry.py` has formulas for common shapes:
+`calc/geometry.py` has formulas for common shapes. Import them from
+`calc.geometry` (they aren't re-exported from `calc`):
 
 | Shape | Functions |
 | --- | --- |
@@ -23,11 +55,19 @@ circle_area(2)          # 12.566...
 triangle_area(3, 4, 5)  # 6.0
 ```
 
-Every function raises `ValueError` for negative inputs. The triangle functions
-also raise `ValueError` when the sides violate the triangle inequality.
+Every geometry function raises `ValueError` for negative inputs. The triangle
+functions also raise `ValueError` when the sides violate the triangle
+inequality (for example 1, 2, 10). A flat triangle such as 1, 2, 3 is allowed
+and has area 0.
 
 ## Run the tests
+
+From the repo root:
+
 ```bash
 pip install pytest
-pytest -q
+python -m pytest -q
 ```
+
+Use `python -m pytest` rather than bare `pytest`: it puts the repo root on the
+import path, so the tests can import `calc`.
