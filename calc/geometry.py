@@ -269,3 +269,67 @@ def square_pyramid_volume(base_side: float, height: float) -> float:
     """
     _check_non_negative(base_side=base_side, height=height)
     return base_side**2 * height / 3
+
+
+def annulus_area(outer_radius: float, inner_radius: float) -> float:
+    """Return the area of an annulus (ring): pi * (R**2 - r**2).
+
+    Raises ValueError if either radius is negative or ``inner_radius`` is
+    larger than ``outer_radius``.
+    """
+    _check_non_negative(outer_radius=outer_radius, inner_radius=inner_radius)
+    if inner_radius > outer_radius:
+        raise ValueError(
+            f"inner_radius {inner_radius} is larger than outer_radius {outer_radius}"
+        )
+    return math.pi * (outer_radius**2 - inner_radius**2)
+
+
+def _check_sector(radius: float, angle: float) -> None:
+    _check_non_negative(radius=radius, angle=angle)
+    if angle > 2 * math.pi:
+        raise ValueError(f"angle must be at most 2*pi radians, got {angle}")
+
+
+def sector_area(radius: float, angle: float) -> float:
+    """Return the area of a circular sector: r**2 * angle / 2.
+
+    ``angle`` is the central angle in radians, from 0 to 2*pi (a full circle).
+
+    Raises ValueError if ``radius`` or ``angle`` is negative, or ``angle`` is
+    greater than 2*pi.
+    """
+    _check_sector(radius, angle)
+    return radius**2 * angle / 2
+
+
+def arc_length(radius: float, angle: float) -> float:
+    """Return the length of a circular arc: r * angle.
+
+    ``angle`` is the central angle in radians, from 0 to 2*pi (a full circle).
+
+    Raises ValueError if ``radius`` or ``angle`` is negative, or ``angle`` is
+    greater than 2*pi.
+    """
+    _check_sector(radius, angle)
+    return radius * angle
+
+
+def hemisphere_volume(radius: float) -> float:
+    """Return the volume of a hemisphere: 2/3 * pi * r**3.
+
+    Raises ValueError if ``radius`` is negative.
+    """
+    _check_non_negative(radius=radius)
+    return 2 / 3 * math.pi * radius**3
+
+
+def hemisphere_surface(radius: float) -> float:
+    """Return the total surface area of a solid hemisphere, including the flat base.
+
+    Curved part 2 * pi * r**2 plus the base pi * r**2: 3 * pi * r**2.
+
+    Raises ValueError if ``radius`` is negative.
+    """
+    _check_non_negative(radius=radius)
+    return 3 * math.pi * radius**2

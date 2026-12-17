@@ -43,6 +43,7 @@ divide(7, 2)  # 3.5
 | Shape | Functions |
 | --- | --- |
 | Circle | `circle_area(radius)`, `circle_circumference(radius)` |
+| Circle parts | `sector_area(radius, angle)`, `arc_length(radius, angle)` (angle in radians), `annulus_area(outer_radius, inner_radius)` |
 | Square | `square_area(side)`, `square_perimeter(side)` |
 | Rectangle | `rectangle_area(width, height)`, `rectangle_perimeter(width, height)` |
 | Triangle | `triangle_area(a, b, c)` (Heron's formula), `triangle_perimeter(a, b, c)` |
@@ -54,6 +55,7 @@ divide(7, 2)  # 3.5
 | Cube | `cube_volume(side)`, `cube_surface(side)` |
 | Cuboid (box) | `cuboid_volume(length, width, height)`, `cuboid_surface(length, width, height)` |
 | Sphere | `sphere_volume(radius)`, `sphere_surface(radius)` |
+| Hemisphere | `hemisphere_volume(radius)`, `hemisphere_surface(radius)` (total, including the flat base) |
 | Cylinder | `cylinder_volume(radius, height)`, `cylinder_surface(radius, height)` (total, including both ends) |
 | Cone | `cone_volume(radius, height)`, `cone_surface(radius, height)` (total, including the base) |
 | Square pyramid | `square_pyramid_volume(base_side, height)` |
@@ -69,7 +71,9 @@ Every geometry function raises `ValueError` for negative inputs. The triangle
 functions also raise `ValueError` when the sides violate the triangle
 inequality (for example 1, 2, 10). A flat triangle such as 1, 2, 3 is allowed
 and has area 0. The regular polygon functions raise `ValueError` unless `sides`
-is an integer of at least 3.
+is an integer of at least 3. `sector_area` and `arc_length` take the angle in
+radians and raise `ValueError` above a full turn (2π). `annulus_area` raises
+`ValueError` if the inner radius is larger than the outer one.
 
 ## Run the tests
 

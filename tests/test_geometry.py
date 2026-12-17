@@ -28,6 +28,11 @@ from calc.geometry import (
     regular_polygon_perimeter,
     regular_polygon_area,
     square_pyramid_volume,
+    annulus_area,
+    sector_area,
+    arc_length,
+    hemisphere_volume,
+    hemisphere_surface,
 )
 
 
@@ -530,3 +535,110 @@ def test_square_pyramid_volume_zero_height():
 def test_square_pyramid_volume_negative_raises(base_side, height):
     with pytest.raises(ValueError):
         square_pyramid_volume(base_side, height)
+
+
+def test_annulus_area_basic():
+    assert annulus_area(3, 2) == pytest.approx(5 * math.pi)
+
+
+def test_annulus_area_zero_inner_is_circle():
+    assert annulus_area(2, 0) == pytest.approx(circle_area(2))
+
+
+def test_annulus_area_equal_radii_is_zero():
+    assert annulus_area(4, 4) == 0
+
+
+@pytest.mark.parametrize("outer, inner", [(-3, 2), (3, -2)])
+def test_annulus_area_negative_raises(outer, inner):
+    with pytest.raises(ValueError):
+        annulus_area(outer, inner)
+
+
+def test_annulus_area_inner_larger_than_outer_raises():
+    with pytest.raises(ValueError):
+        annulus_area(2, 3)
+
+
+def test_sector_area_quarter_circle():
+    assert sector_area(2, math.pi / 2) == pytest.approx(math.pi)
+
+
+def test_sector_area_full_turn_is_circle():
+    assert sector_area(3, 2 * math.pi) == pytest.approx(circle_area(3))
+
+
+def test_sector_area_one_radian():
+    assert sector_area(4, 1) == pytest.approx(8)
+
+
+def test_sector_area_zero_angle():
+    assert sector_area(5, 0) == 0
+
+
+@pytest.mark.parametrize("radius, angle", [(-1, 1), (1, -1)])
+def test_sector_area_negative_raises(radius, angle):
+    with pytest.raises(ValueError):
+        sector_area(radius, angle)
+
+
+def test_sector_area_angle_over_full_turn_raises():
+    with pytest.raises(ValueError):
+        sector_area(1, 7)
+
+
+def test_arc_length_half_circle():
+    assert arc_length(2, math.pi) == pytest.approx(2 * math.pi)
+
+
+def test_arc_length_full_turn_is_circumference():
+    assert arc_length(3, 2 * math.pi) == pytest.approx(circle_circumference(3))
+
+
+def test_arc_length_one_radian_equals_radius():
+    assert arc_length(5, 1) == pytest.approx(5)
+
+
+@pytest.mark.parametrize("radius, angle", [(-1, 1), (1, -1)])
+def test_arc_length_negative_raises(radius, angle):
+    with pytest.raises(ValueError):
+        arc_length(radius, angle)
+
+
+def test_arc_length_angle_over_full_turn_raises():
+    with pytest.raises(ValueError):
+        arc_length(1, 7)
+
+
+def test_hemisphere_volume_unit_radius():
+    assert hemisphere_volume(1) == pytest.approx(2 / 3 * math.pi)
+
+
+def test_hemisphere_volume_is_half_sphere():
+    assert hemisphere_volume(3) == pytest.approx(sphere_volume(3) / 2)
+
+
+def test_hemisphere_volume_zero_radius():
+    assert hemisphere_volume(0) == 0
+
+
+def test_hemisphere_volume_negative_raises():
+    with pytest.raises(ValueError):
+        hemisphere_volume(-1)
+
+
+def test_hemisphere_surface_unit_radius():
+    assert hemisphere_surface(1) == pytest.approx(3 * math.pi)
+
+
+def test_hemisphere_surface_is_half_sphere_plus_base():
+    assert hemisphere_surface(2) == pytest.approx(sphere_surface(2) / 2 + circle_area(2))
+
+
+def test_hemisphere_surface_zero_radius():
+    assert hemisphere_surface(0) == 0
+
+
+def test_hemisphere_surface_negative_raises():
+    with pytest.raises(ValueError):
+        hemisphere_surface(-2)
