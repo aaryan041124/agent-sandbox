@@ -213,3 +213,59 @@ def cuboid_surface(length: float, width: float, height: float) -> float:
     """
     _check_non_negative(length=length, width=width, height=height)
     return 2 * (length * width + length * height + width * height)
+
+
+def parallelogram_area(base: float, height: float) -> float:
+    """Return the area of a parallelogram: base * height.
+
+    ``height`` is the perpendicular distance between the base and the
+    opposite side, not the length of the slanted side.
+
+    Raises ValueError if ``base`` or ``height`` is negative.
+    """
+    _check_non_negative(base=base, height=height)
+    return base * height
+
+
+def rhombus_area(diagonal1: float, diagonal2: float) -> float:
+    """Return the area of a rhombus from its diagonals: d1 * d2 / 2.
+
+    Raises ValueError if either diagonal is negative.
+    """
+    _check_non_negative(diagonal1=diagonal1, diagonal2=diagonal2)
+    return diagonal1 * diagonal2 / 2
+
+
+def _check_polygon(sides: int, side_length: float) -> None:
+    if isinstance(sides, bool) or not isinstance(sides, int) or sides < 3:
+        raise ValueError(f"sides must be an integer of at least 3, got {sides}")
+    _check_non_negative(side_length=side_length)
+
+
+def regular_polygon_perimeter(sides: int, side_length: float) -> float:
+    """Return the perimeter of a regular polygon: sides * side_length.
+
+    Raises ValueError if ``sides`` is not an integer of at least 3, or if
+    ``side_length`` is negative.
+    """
+    _check_polygon(sides, side_length)
+    return sides * side_length
+
+
+def regular_polygon_area(sides: int, side_length: float) -> float:
+    """Return the area of a regular polygon: n * s**2 / (4 * tan(pi / n)).
+
+    Raises ValueError if ``sides`` is not an integer of at least 3, or if
+    ``side_length`` is negative.
+    """
+    _check_polygon(sides, side_length)
+    return sides * side_length**2 / (4 * math.tan(math.pi / sides))
+
+
+def square_pyramid_volume(base_side: float, height: float) -> float:
+    """Return the volume of a square-based pyramid: base_side**2 * height / 3.
+
+    Raises ValueError if ``base_side`` or ``height`` is negative.
+    """
+    _check_non_negative(base_side=base_side, height=height)
+    return base_side**2 * height / 3

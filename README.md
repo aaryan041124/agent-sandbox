@@ -47,12 +47,16 @@ divide(7, 2)  # 3.5
 | Rectangle | `rectangle_area(width, height)`, `rectangle_perimeter(width, height)` |
 | Triangle | `triangle_area(a, b, c)` (Heron's formula), `triangle_perimeter(a, b, c)` |
 | Trapezoid | `trapezoid_area(base1, base2, height)` |
+| Parallelogram | `parallelogram_area(base, height)` |
+| Rhombus | `rhombus_area(diagonal1, diagonal2)` |
+| Regular polygon | `regular_polygon_area(sides, side_length)`, `regular_polygon_perimeter(sides, side_length)` |
 | Ellipse | `ellipse_area(semi_major, semi_minor)` |
 | Cube | `cube_volume(side)`, `cube_surface(side)` |
 | Cuboid (box) | `cuboid_volume(length, width, height)`, `cuboid_surface(length, width, height)` |
 | Sphere | `sphere_volume(radius)`, `sphere_surface(radius)` |
 | Cylinder | `cylinder_volume(radius, height)`, `cylinder_surface(radius, height)` (total, including both ends) |
 | Cone | `cone_volume(radius, height)`, `cone_surface(radius, height)` (total, including the base) |
+| Square pyramid | `square_pyramid_volume(base_side, height)` |
 
 ```python
 from calc.geometry import circle_area, triangle_area
@@ -64,7 +68,8 @@ triangle_area(3, 4, 5)  # 6.0
 Every geometry function raises `ValueError` for negative inputs. The triangle
 functions also raise `ValueError` when the sides violate the triangle
 inequality (for example 1, 2, 10). A flat triangle such as 1, 2, 3 is allowed
-and has area 0.
+and has area 0. The regular polygon functions raise `ValueError` unless `sides`
+is an integer of at least 3.
 
 ## Run the tests
 

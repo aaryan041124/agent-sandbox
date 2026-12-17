@@ -23,6 +23,11 @@ from calc.geometry import (
     cone_surface,
     cuboid_volume,
     cuboid_surface,
+    parallelogram_area,
+    rhombus_area,
+    regular_polygon_perimeter,
+    regular_polygon_area,
+    square_pyramid_volume,
 )
 
 
@@ -418,3 +423,110 @@ def test_cuboid_surface_flat_box():
 def test_cuboid_surface_negative_raises(l, w, h):
     with pytest.raises(ValueError):
         cuboid_surface(l, w, h)
+
+
+def test_parallelogram_area_integers():
+    assert parallelogram_area(6, 4) == 24
+
+
+def test_parallelogram_area_floats():
+    assert parallelogram_area(2.5, 3) == pytest.approx(7.5)
+
+
+def test_parallelogram_area_zero_height():
+    assert parallelogram_area(5, 0) == 0
+
+
+@pytest.mark.parametrize("base, height", [(-6, 4), (6, -4)])
+def test_parallelogram_area_negative_raises(base, height):
+    with pytest.raises(ValueError):
+        parallelogram_area(base, height)
+
+
+def test_rhombus_area_integers():
+    assert rhombus_area(6, 8) == pytest.approx(24)
+
+
+def test_rhombus_area_equal_diagonals_is_square():
+    # A square with diagonal 2 has side sqrt(2), so area 2.
+    assert rhombus_area(2, 2) == pytest.approx(square_area(math.sqrt(2)))
+
+
+def test_rhombus_area_zero_diagonal():
+    assert rhombus_area(5, 0) == 0
+
+
+@pytest.mark.parametrize("d1, d2", [(-6, 8), (6, -8)])
+def test_rhombus_area_negative_raises(d1, d2):
+    with pytest.raises(ValueError):
+        rhombus_area(d1, d2)
+
+
+def test_regular_polygon_perimeter_hexagon():
+    assert regular_polygon_perimeter(6, 2) == 12
+
+
+def test_regular_polygon_perimeter_square_matches():
+    assert regular_polygon_perimeter(4, 3) == square_perimeter(3)
+
+
+def test_regular_polygon_perimeter_float_side():
+    assert regular_polygon_perimeter(5, 1.5) == pytest.approx(7.5)
+
+
+def test_regular_polygon_perimeter_negative_side_raises():
+    with pytest.raises(ValueError):
+        regular_polygon_perimeter(5, -1)
+
+
+@pytest.mark.parametrize("sides", [-4, 0, 2, 4.5, True])
+def test_regular_polygon_perimeter_invalid_sides_raises(sides):
+    with pytest.raises(ValueError):
+        regular_polygon_perimeter(sides, 1)
+
+
+def test_regular_polygon_area_square_matches():
+    assert regular_polygon_area(4, 3) == pytest.approx(square_area(3))
+
+
+def test_regular_polygon_area_equilateral_triangle_matches():
+    assert regular_polygon_area(3, 2) == pytest.approx(triangle_area(2, 2, 2))
+
+
+def test_regular_polygon_area_hexagon():
+    assert regular_polygon_area(6, 1) == pytest.approx(3 * math.sqrt(3) / 2)
+
+
+def test_regular_polygon_area_many_sides_approaches_circle():
+    # A 10,000-gon with circumference 2*pi is very close to the unit circle.
+    n = 10_000
+    assert regular_polygon_area(n, 2 * math.pi / n) == pytest.approx(math.pi, rel=1e-6)
+
+
+def test_regular_polygon_area_negative_side_raises():
+    with pytest.raises(ValueError):
+        regular_polygon_area(6, -1)
+
+
+@pytest.mark.parametrize("sides", [-4, 0, 2, 4.5, True])
+def test_regular_polygon_area_invalid_sides_raises(sides):
+    with pytest.raises(ValueError):
+        regular_polygon_area(sides, 1)
+
+
+def test_square_pyramid_volume_basic():
+    assert square_pyramid_volume(3, 4) == pytest.approx(12)
+
+
+def test_square_pyramid_volume_is_third_of_cuboid():
+    assert square_pyramid_volume(2, 5) == pytest.approx(cuboid_volume(2, 2, 5) / 3)
+
+
+def test_square_pyramid_volume_zero_height():
+    assert square_pyramid_volume(3, 0) == 0
+
+
+@pytest.mark.parametrize("base_side, height", [(-3, 4), (3, -4)])
+def test_square_pyramid_volume_negative_raises(base_side, height):
+    with pytest.raises(ValueError):
+        square_pyramid_volume(base_side, height)
