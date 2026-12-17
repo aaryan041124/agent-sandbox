@@ -1,0 +1,5 @@
+# Backend-only dependencies. The calc library itself needs none.
+fastapi==0.168.2
+uvicorn==0.58.0
+# Used by FastAPI's TestClient in tests/test_api.py.
+httpx2==2.18.1
