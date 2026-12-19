@@ -1,0 +1,32 @@
+:root {
+  --text: #1f2933;
+  --muted: #5f6b7a;
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --border: #d9dee5;
+  --hover: #e8ecf1;
+  --accent: #2f5fd0;
+  --accent-soft: #e3eafb;
+  --ok: #1d6b3a;
+  --ok-soft: #e3f4e8;
+  --error: #a3261d;
+  --error-soft: #fbe7e5;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  line-height: 1.5;
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.9em;
+}
