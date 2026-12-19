@@ -3,7 +3,7 @@
 Throwaway practice repo for Autonomous Agent. Safe to break.
 
 A tiny Python library with basic arithmetic and geometry formulas, plus a web
-app for it: a FastAPI backend in `api/` and an Angular frontend in `web/`. The
+app for it: a FastAPI backend in `api/` and a React frontend in `web/`. The
 library itself is Python 3 with no dependencies besides pytest for the tests.
 
 ## Layout
@@ -16,7 +16,7 @@ calc/
 api/
   app.py        # FastAPI app: lists and runs the calc functions
   registry.py   # which functions are exposed, grouped by shape
-web/            # Angular frontend
+web/            # React (Vite) frontend
 tests/
   test_core.py
   test_geometry.py
@@ -83,7 +83,7 @@ radians and raise `ValueError` above a full turn (2π). `annulus_area` raises
 
 ## Web app
 
-The Angular app lets you pick a shape and function, fill in its inputs and see
+The React app lets you pick a shape and function, fill in its inputs and see
 the result, which the Python backend computes. Invalid input (a negative
 radius, an impossible triangle) shows the library's error message.
 
@@ -103,7 +103,7 @@ npm start
 ```
 
 Open http://localhost:4200. The dev server forwards `/api` requests to the
-backend on port 8000 (see `web/src/proxy.conf.json`).
+backend on port 8000 (see `web/vite.config.ts`).
 
 ### API
 
@@ -135,5 +135,5 @@ Frontend tests:
 
 ```bash
 cd web
-npm test -- --watch=false
+npm test   # runs once, no watch mode
 ```
