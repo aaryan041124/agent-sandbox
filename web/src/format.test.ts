@@ -1,3 +1,5 @@
+import { describe, expect, it } from 'vitest';
+
 import { formatResult, humanize } from './format';
 
 describe('humanize', () => {
